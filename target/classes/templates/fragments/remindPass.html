@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+ <div th:fragment="content">
+ <div class="form-body">
+<form id="sendingForm" name="login" method="POST">
+	<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+	<input type="email" id="email" name="email" maxlength="128" placeholder="@mail" required>
+	<button type="submit" class="login-button" th:text="${PageTranslator.s.get('textRemindPassword')}">remind</button>
+	<div id="emailError" style="color: red; display: none;" th:text="${PageTranslator.s.get('textEmailError')}">Incorrect email</div>
+</form>
+<div class="form-footer"><span class="reg-link" th:text="${PageTranslator.s.get('textRegistration')}">Registration</span></div>
+<script>
+function sendForm(obj){
+event.preventDefault();
+var formData = $(obj).serialize();
+$('#emailError').hide();
+$.ajax({
+	url: '/api/password/remind',
+	type: 'POST',
+	data: formData,
+	success: function(data, textStatus, jqXHR) {
+		console.log(jqXHR.responseText);
+		if (textStatus=='success'){
+			const email = $('#email').val();
+			$('.login-box .reg-link').remove();
+			$('#sendingForm').remove();
+			var message;
+			switch (Ulanguage){
+				case 'ru' : message = "✔ Ссылка для входа отправлена<br>"+email; break;
+				default : message = "✔ Login link sent<br>"+email;
+			}
+			$('.form-body').append(message);
+			$('.form-body').css({'color':'green', 'font-size':'medium'});
+		}
+	},
+	error: function(jqXHR, textStatus, errorThrown) {
+		console.error(jqXHR.responseText);
+		$('#emailError').show();
+	}
+	});
+}
+</script>
+</div>
+</div>
+</body>
+</html>

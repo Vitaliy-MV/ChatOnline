@@ -1,0 +1,42 @@
+<listCountry>
+<option value="16">США</option>
+<option value="1">Израиль</option>
+<option value="199">Канада</option>
+<option value="5">Украина</option>
+<option value="7">Англия</option>
+<option value="15">Россия</option>
+<option value="18">Франция</option>
+<option value="9">Германия</option>
+<option value="14">Польша</option>
+<option value="20">Казахстан</option>
+<option value="6">Белоруссия</option>
+<option value="22">Китай</option>
+<option value="29">Австралия</option>
+<option value="30">Индонезия</option>
+<option value="31">ОАЭ</option>
+<option value="32">Азия</option>
+<option value="33">Америка</option>
+<option value="34">Европа</option>
+<option value="35">Африка</option>
+<option value="36">&#127760; Земля</option>
+<listCategory>
+<option value="0">Выбрать категорию</option>
+<option value="137">Авто - мото рынок</option>
+<option value="138">Аренда - продажа недвижимости</option>
+<option value="139">Услуги специалистов</option>
+<option value="140">Строительство и ремонт</option>
+<option value="142">Отдам даром</option>
+<option value="141">Куплю - продам</option>
+<option value="143">Животные и растения</option>
+<option value="144">Работа и деловые контакты</option>
+<option value="145">Наука и образование</option>
+<option value="146">Искусство и творчество</option>
+<option value="147">Компьютеры и интернет</option>
+<option value="155">🎮 Бесплатные игры онлайн</option>
+<option value="150">Юмор, музыка и развлечения</option>
+<option value="148">Знакомства и общение</option>
+<option value="149">Отдых, туризм и спорт</option>
+<option value="152">Для взрослых 18+</option>
+<option value="153">Новости</option>
+<option value="154">Разное</option>
+<AreaCenter>

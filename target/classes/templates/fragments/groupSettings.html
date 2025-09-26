@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings Groups</title>
+</head>
+<body>
+<div th:fragment="content">
+<form id="settings-form" class="gsf-form">
+<div class="gsf-header">
+<div class="gsf-image-upload">
+<label for="group-image-input" class="gsf-image-placeholder" title="Выбрать изображение">
+	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="50px" height="50px"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+</label>
+<input type="file" id="group-image-input" accept="image/*" style="display: none;">
+</div>
+<div class="gsf-group-details">
+<h3 style="line-height:16pt;">Настройки группы</h3>
+<select id="group-country" class="gsf-select" name="country">
+	<option value="default" selected>Страна</option>
+	<option value="ru">Россия</option>
+	<option value="ua">Украина</option>
+	<option value="by">Беларусь</option>
+</select>
+</div>
+</div>
+<div class="gsf-group">
+	<input type="text" id="group-name" class="description-style" name="name" placeholder="Название...">
+	<textarea id="group-description" class="description-style" name="description" rows="4" placeholder="Описание..."></textarea>
+</div>
+<div class="gsf-group gsf-toggle-group">
+<label class="gsf-switch">
+	<input type="checkbox" id="request_join" name="request_join">
+	<span class="gsf-slider gsf-round"></span>
+</label>
+<span>Запрашивать разрешение (вступить в группу)</span>
+</div>
+<fieldset class="gsf-section">
+	<legend>Разрешения для участников</legend>
+	<div class="gsf-group gsf-toggle-group"> <label class="gsf-switch"> <input type="checkbox" name="allow_links" checked> <span class="gsf-slider gsf-round"></span> </label> <span>Ссылки</span> </div>
+	<div class="gsf-group gsf-toggle-group"> <label class="gsf-switch"> <input type="checkbox" name="allow_files" checked> <span class="gsf-slider gsf-round"></span> </label> <span>Файлы</span> </div>
+	<div class="gsf-group gsf-toggle-group"> <label class="gsf-switch"> <input type="checkbox" name="allow_media" checked> <span class="gsf-slider gsf-round"></span> </label> <span>Фото и картинки</span> </div>
+	<div class="gsf-group gsf-toggle-group"> <label class="gsf-switch"> <input type="checkbox" name="allow_comments" checked> <span class="gsf-slider gsf-round"></span> </label> <span>Комментарии</span> </div>
+	<div class="gsf-group gsf-toggle-group"> <label class="gsf-switch"> <input type="checkbox" name="allow_reactions" checked> <span class="gsf-slider gsf-round"></span> </label> <span>Лайки и дизлайки</span> </div>
+	<div class="gsf-group gsf-toggle-group"> <label class="gsf-switch"> <input type="checkbox" name="allow_pin"> <span class="gsf-slider gsf-round"></span> </label> <span>Закреплять тему чата</span> </div>
+</fieldset>
+<fieldset class="gsf-section">
+	<legend>ИИ Ассистент</legend>
+	<div class="gsf-group gsf-checkbox-group"> <input type="checkbox" id="ai-translator" name="ai_translator" checked> <label for="ai-translator">Переводчик</label> </div>
+	<div class="gsf-group gsf-checkbox-group"> <input type="checkbox" id="ai-html" name="ai_html" disabled> <label for="ai-html">HTML Конструктор</label> </div>
+	<div class="gsf-group gsf-checkbox-group"> <input type="checkbox" id="ai-syntax" name="ai_syntax" disabled> <label for="ai-syntax">Programming синтаксис</label> </div>
+	<div class="gsf-group gsf-checkbox-group"> <input type="checkbox" id="ai-image-gen" name="ai_image_gen" disabled> <label for="ai-image-gen">Генерация изображений</label> </div>
+	<div class="gsf-group gsf-checkbox-group"> <input type="checkbox" id="ai-topic-analysis" name="ai_topic_analysis" disabled> <label for="ai-topic-analysis">Анализ темы</label></div>
+	</fieldset>
+<fieldset class="gsf-section">
+	<legend>Модерация</legend>
+	<div class="gsf-group gsf-toggle-group">
+        <label class="gsf-switch"><input type="checkbox" id="moderate-all" name="mod_check_all" checked> <span class="gsf-slider gsf-round"></span></label>
+        <span>Проверять все сообщения</span>
+	</div>
+	<div class="gsf-group">
+	<div class="gsf-group-details">
+	<label for="moderator-list">Модераторы</label>
+	<div class="gsf-custom-select" id="moderator-contact-select">
+		<div class="gsf-selected-option" tabindex="0"> <span class="gsf-selected-text">Выбрать</span>
+			<i class="gsf-select-arrow">▼</i>
+		</div>
+		<ul class="gsf-options-list">
+		<li class="gsf-option" data-value="user1_id" data-name="@contact1">
+			<img src="/media/E.png" class="gsf-user-photo"> <span class="gsf-user-name">Контакт 1 (@contact1)</span>
+		</li>
+		<li class="gsf-option" data-value="user2_id" data-name="@nick2">
+			<img src="/media/F.jpg" class="gsf-user-photo"><span class="gsf-user-name">Ник 2 (@nick2)</span>
+		</li>
+		<li class="gsf-option" data-value="user4_id" data-name="@another4">
+			<img src="/media/H.png" class="gsf-user-photo"><span class="gsf-user-name">Еще один (@another4)</span>
+		</li>
+		</ul>
+	</div></div>
+	<textarea id="moderator-list" class="description-style" name="moderators_list" rows="3" placeholder="Выберите модератора со списка своих контактов..."></textarea>
+	<textarea id="moderator-id-list" name="moderators_list_id" hidden></textarea>
+	</div>
+	<div class="gsf-moderation-ai">
+	<div class="gsf-group gsf-toggle-group">
+	<label class="gsf-switch">
+		<input type="checkbox" name="mod_ai_msg_enabled" class="gsf-spoiler-toggle" data-target="#mod-ai-msg-details">
+		<span class="gsf-slider gsf-round"></span>
+	</label>
+	<span>ИИ модератор сообщений</span>
+	</div>
+	<details class="gsf-instruction-spoiler" id="mod-ai-msg-details">
+	<div class="gsf-spoiler-content gsf-group">
+		<textarea name="mod_ai_msg_instructions" rows="3" class="description-style" placeholder="инструкция..."></textarea>
+		<strong>Проверять: </strong>
+		<div class="gsf-group">
+		<input type="radio" id="mod_ai_msg_all" name="mod_ai_msg_check" value="all" checked>
+		<label for="mod_ai_msg_all">все</label>
+		<input type="radio" id="mod_ai_msg_except" name="mod_ai_msg_check" value="except_contacts">
+		<label for="mod_ai_msg_except">все, кроме моих контактов</label>
+		</div>
+	</div>
+	</details>
+	</div>
+	<div class="gsf-moderation-ai">
+	<div class="gsf-group gsf-toggle-group">
+	<label class="gsf-switch">
+		<input type="checkbox" name="mod_ai_img_enabled" class="gsf-spoiler-toggle" data-target="#mod-ai-img-details">
+		<span class="gsf-slider gsf-round"></span>
+	</label>
+	<span>ИИ модератор изображений</span>
+	</div>
+	<details class="gsf-instruction-spoiler" id="mod-ai-img-details">
+	<div class="gsf-spoiler-content gsf-group">
+		<textarea class="description-style" name="mod_ai_img_instructions" rows="3" placeholder="инструкция..."></textarea>
+		<strong>Проверять:</strong>
+		<div class="gsf-group">
+		<input type="radio" id="mod_ai_img_all" name="mod_ai_img_check" value="all" checked>
+		<label for="mod_ai_img_all">все</label>
+		<input type="radio" id="mod_ai_img_except" name="mod_ai_img_check" value="except_contacts">
+		<label for="mod_ai_img_except">все, кроме моих контактов</label>
+		</div>
+	</div>
+	</details>
+    </div>
+	<details style="margin:5px 0px">
+	<summary><strong class="blocked-summary">Заблокированные 🔒</strong></summary>
+	<div class="gsf-group">
+	<ul class="gsf-blocked-list">
+	<li class="gsf-blocked-user-item" data-value="blocked_user1_id" data-name="@badUser1">
+		<img src="/media/E.png" class="gsf-user-photo"> <span class="gsf-user-name">Плохой Юзер 1 (@badUser1)</span>
+		<button type="button" class="gsf-remove-block-btn" title="Разблокировать">×</button>
+	</li>
+	<li class="gsf-blocked-user-item" data-value="blocked_user2_id" data-name="@spammer2">
+		<img src="/media/F.jpg" class="gsf-user-photo"> <span class="gsf-user-name">Спамер 2 (@spammer2)</span>
+		<button type="button" class="gsf-remove-block-btn" title="Разблокировать">×</button>
+	</li>
+	<li class="gsf-blocked-user-item" data-value="blocked_user3_id" data-name="@troll3">
+		<img src="/media/H.png" class="gsf-user-photo"> <span class="gsf-user-name">Тролль 3 (@troll3)</span>
+		<button type="button" class="gsf-remove-block-btn" title="Разблокировать">×</button>
+	</li>
+	</ul>
+	</div>
+    <textarea id="blocked-list" name="blocked_list_ids" hidden></textarea>
+	</details>
+</fieldset>
+<fieldset class="gsf-section">
+	<legend>Настройки поиска</legend>
+	<div class="gsf-group gsf-toggle-group">
+		<label class="gsf-switch"> <input type="checkbox" name="search_allow_find" checked> <span class="gsf-slider gsf-round"></span> </label>
+		<span>Разрешить находить группу</span>
+	</div>
+	<div class="gsf-group gsf-toggle-group">
+		<label class="gsf-switch"> <input type="checkbox" name="search_allow_index"> <span class="gsf-slider gsf-round"></span> </label>
+		<div class="input-wrapper">
+			<span>Разрешить индексацию и показ</span>
+			<span class="tooltip-icon search-ico">&#9432;</span>
+			<div class="click-tooltip-popup" style="right:-10px;">Поисковые роботы и неавторизованные пользователи, могут видеть и находить группу. В случае поступления жалоб о нарушении авторских прав, группа может быть автоматически закрыта для поиска.</div>
+		</div>
+	</div>
+</fieldset>
+<fieldset class="gsf-section">
+	<legend>Система</legend>
+	<div class="gsf-storage-info">
+	<div class="gsf-storage-block">100Mb</div>
+	<div class="gsf-storage-usage">
+	<span>Использовано</span>
+	<div class="gsf-progress-container">
+		<div class="gsf-progress-bar" role="progressbar" style="width:15%;">0%</div>
+	</div>
+		<span>Файлы, фото и картинки</span>
+	</div>
+	</div>
+</fieldset>
+<fieldset class="gsf-section">
+	<legend>Тарифный план</legend>
+	<div class="gsf-group">
+	<button type="button" id="change-tariff-btn" class="gsf-secondary">Другой</button>
+	<div class="gsf-group">
+		<input type="radio" id="tariff-free" name="tariff" value="free" checked>
+		<label for="tariff-free">Бесплатный</label>
+		<input type="radio" id="tariff-standard" name="tariff" value="standard" disabled>
+		<label for="tariff-standard">Стандартный</label>
+	</div>
+	<div class="gsf-group">
+		<input type="radio" id="tariff-advanced" name="tariff" value="advanced" disabled>
+		<label for="tariff-advanced">Расширенный</label>
+		<input type="radio" id="tariff-custom" name="tariff" value="custom" disabled>
+		<label for="tariff-custom">Настраиваемый</label>
+	</div>
+	</div>
+</fieldset>
+<br>
+<button type="submit" class="btn-primary" style="width:100%; font-weight:bold;">Сохранить</button>
+</form>
+<script>
+$(document).ready(function() {
+	 // --- Custom select logic ---
+    const $customSelect = $('#moderator-contact-select');
+    const $selectedOptionDisplay = $customSelect.find('.gsf-selected-option');
+    const $optionsList = $customSelect.find('.gsf-options-list');
+    const $moderatorTextarea = $('#moderator-list');
+    $selectedOptionDisplay.on('click keypress', function(e) {
+        if (e.type === 'keypress' && (e.which !== 13 && e.which !== 32)) {
+            return;
+        }
+        e.preventDefault();
+        $optionsList.slideToggle(150); // Restored animation
+        $customSelect.toggleClass('open');
+        e.stopPropagation();
+    });
+
+    $optionsList.on('click', '.gsf-option', function(e) {
+        const $selectedLi = $(this);
+        const userName = $selectedLi.data('name');
+        let currentModerators = $moderatorTextarea.val();
+        let separator = currentModerators ? ", " : "";
+
+        if (userName && currentModerators.indexOf(userName) === -1) {
+             $moderatorTextarea.val(currentModerators + separator + userName);
+        }
+
+        $optionsList.slideUp(150); // Restored animation
+        $customSelect.removeClass('open');
+    });
+
+    $(document).on('click', function(e) {
+        if ($customSelect.hasClass('open') && !$customSelect.is(e.target) && $customSelect.has(e.target).length === 0) {
+            $optionsList.slideUp(150); // Restored animation
+            $customSelect.removeClass('open');
+        }
+    });
+
+    // --- NEW: Blocked user removal logic ---
+    // Используем делегирование событий для списка
+    $('.gsf-blocked-list').on('click', '.gsf-remove-block-btn', function() {
+        const $button = $(this);
+        const $listItem = $button.closest('.gsf-blocked-user-item'); // Находим родительский li
+        const userName = $listItem.data('name'); // Получаем имя для alert
+        // const userId = $listItem.data('value'); // ID, если он нужен для других целей
+
+        // Запрашиваем подтверждение
+        if (confirm('Разблокировать ' + userName + '?')) {
+            // Плавное удаление элемента из списка
+            $listItem.fadeOut('fast', function() {
+                $(this).remove(); // Удаляем li из DOM после анимации
+            });
+        }
+    });
+    // --- End blocked user removal logic ---
+
+    // --- End custom select logic ---
+    // --- Spoiler toggle logic ---
+    $('.gsf-spoiler-toggle').each(function() {
+        const $toggle = $(this);
+        const targetDetailsSelector = $toggle.data('target');
+        const $details = $(targetDetailsSelector);
+
+        if (!$details.length) return;
+
+        // Initialize state
+        if ($toggle.is(':checked')) {
+            $details.attr('open', true);
+        } else {
+            $details.removeAttr('open');
+        }
+
+        // Handle change
+        $toggle.on('change', function() {
+            if ($(this).is(':checked')) {
+                $details.attr('open', true);
+            } else {
+                $details.removeAttr('open');
+            }
+        });
+    });
+    // --- End spoiler toggle logic ---
+    
+    // --- MODIFIED: Populate IDs on form submit ---
+    $('#settings-form').on('submit', function(event) {
+        // event.preventDefault(); // Раскомментируйте, если отправка через AJAX
+
+        // 1. Populate Moderator IDs (логика из предыдущего ответа)
+        const $modNameTextarea = $('#moderator-list');
+        const $modIdTextarea = $('#moderator-id-list');
+        const $modOptions = $('#moderator-contact-select .gsf-option');
+        let modNamesString = $modNameTextarea.val().trim();
+        $modIdTextarea.val('');
+        if (modNamesString) {
+            const modNamesArray = modNamesString.split(',').map(name => name.trim()).filter(name => name.length > 0);
+            const foundModIds = [];
+            modNamesArray.forEach(nameToFind => {
+                $modOptions.each(function() {
+                    const $option = $(this);
+                    if ($option.data('name') === nameToFind) {
+                        foundModIds.push($option.data('value'));
+                        return false;
+                    }
+                });
+            });
+            $modIdTextarea.val(foundModIds.join(','));
+        }
+
+        // 2. Populate Blocked User IDs (НОВАЯ логика)
+        const $blockedList = $('.gsf-blocked-list');
+        const $blockedIdTextarea = $('#blocked-list'); // Находим скрытое поле для заблокированных
+        const blockedIds = []; // Массив для ID заблокированных
+
+        // Собираем ID из ОСТАВШИХСЯ элементов в списке заблокированных
+        $blockedList.find('.gsf-blocked-user-item').each(function() {
+            blockedIds.push($(this).data('value')); // Добавляем data-value каждого элемента
+        });
+
+        // Записываем найденные ID в скрытое поле через запятую
+        $blockedIdTextarea.val(blockedIds.join(','));
+
+        // Если нужно, выводим в консоль для проверки
+        // console.log("Moderator IDs:", $modIdTextarea.val());
+        // console.log("Blocked IDs:", $blockedIdTextarea.val());
+
+        // Если event.preventDefault() был вызван, здесь инициируем AJAX или $(this).off('submit').submit();
+    });
+    // --- End form submit logic ---
+    $('.tooltip-icon').on('click', function(event) {
+    	event.stopPropagation();
+    	var $icon = $(this);
+    	var $tooltipPopup = $icon.siblings('.click-tooltip-popup');
+    	$('.click-tooltip-popup').not($tooltipPopup).fadeOut(200);
+    	$tooltipPopup.fadeToggle(200);
+    });
+    $('body').on('click', function(event) {
+    if (!$(event.target).hasClass('tooltip-icon') && 
+    	 $(event.target).closest('.click-tooltip-popup').length === 0) {
+    $('.click-tooltip-popup').fadeOut(200);
+    		}
+    	});
+    $('#change-tariff-btn').on('click', function() {
+        alert('Здесь будет открыто окно выбора тарифа (через AJAX/модальное окно)');
+        // Пример обновления после выбора (используя ID):
+        // $('#tariff-free').prop('checked', false);
+        // $('#tariff-standard').prop('checked', true);
+        // $('.gsf-storage-block').text('500Mb'); // Обновляем текст блока (используя класс)
+    });
+
+});
+</script>
+</div>
+</body>
+</html>

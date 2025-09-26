@@ -1,0 +1,108 @@
+titleHome:Чат онлайн Web-Chat — бесплатный мессенджер для всех!
+metaDescHome:Чат онлайн Free Chat — это бесплатный мессенджер, который можно использовать для повседневного общения и обмена файлами в интернете без телефона, а также в коммерческих целях для общения с клиентами в своём приложении или на сайте.
+textIncorrectLink:Ссылка, которую вы использовали, недействительна или устарела. Пожалуйста, запросите новую ссылку для восстановления доступа или обратитесь в службу поддержки.
+titleConfirmRegistration:Подтверждение регистрации Web-Chat
+bodyConfirmRegistration:Вы получили это письмо, так как этот электронный адрес был указан при регистрации в сервисе <strong>Web-Chat</strong>. Для завершения регистрации - нажмите "подтвердить".
+textPasswordRequirements:Пароль должен содержать минимум 8 символов, включая цифру, заглавную и строчную буквы, спецсимвол (@#$%^&+=!) и не содержать пробелов.
+textFooter:Создавайте группы по интересам и общайтесь с любого устройства в любой точке мира прямо на сайте. Приглашайте друзей в приватный чат и обменивайтесь бесплатно мгновенными сообщениями. Звоните с браузера на вашем ПК или по телефону. Используйте функции искусственного интеллекта и обсуждайте различные темы на разных языках.
+textConfirm:Подтвердить
+textReturnToHome:Web-Chat
+textChatList:👨‍👩‍👦 Мои чаты ✔
+textRegistration:Регистрация
+textCreateAccount:Создать аккаунт
+textEnter:Вход
+textEnter2:Войти
+textEnter3:Войти с Google
+textExit:Выход
+textLoginError:Неправильный email или пароль
+textEmailError:Такой email не зарегистрирован
+textPassword:Пароль
+textConfirmPassword:Повторите пароль
+textRemindPassword:Напомнить пароль
+textSend:Отправить
+textSettings:Настройки
+textOpenChat:Открыть чат
+textBookmarks:Закладки
+textAddContact:Добавить в контакты
+textAddBlock:Заблокировать
+textEdit:редактировать
+textDelete:удалить
+textUpdate:обновить
+textMyContacts:Мои контакты
+textBlocked:Заблокированные
+textComments:Комментарии
+textShare:Поделиться
+textShowMore:показать ещё
+textName:Имя
+textCountry:Страна
+textTelephone:Телефон
+textNumberTelephone:Номер телефона
+textAbout:Описание
+textRules:Правила
+textResultSearch:Результаты поиска
+chatTextNewReq:Приглашения
+chatTextNotReads:Непрочитанные
+chatListChats:Список чатов
+textSearchPlaceholder:Что искать?
+textCommentsPlaceholder:добавить комментарий...
+textPlaceholderSMS:Написать сообщение...
+textYourNamePlaceholder:Ваше имя...
+textClose:Закрыть
+textSave:Сохранить
+textOn:Вкл.
+textOff:Выкл.
+textMod:Мод.
+textNo:Нет
+textYes:Да
+textNo:Нет
+textIm:Я
+textImSearch:Ищу
+textAge:Возраст
+textAnswer:Ответить
+textShowAnswers:показать ответы
+textDeleteAc:удалить аккаунт
+textСonfirmPass:повторите пароль
+textPublish:Опубликовать
+textTranslate:перевести
+textNewInvitation:приглашение
+textNewMessage:сообщение
+textNewComment:комментарий
+textNewAnswer:ответ
+textOpen:открыть
+textCommentDel:Комментарий удалён
+textAdWordsDel:Публикация удалена
+textRules:Правила
+textPhoto:Фото
+textShowData:Показано
+textNotFound1:По запросу
+textNotFound2:ничего не найдено
+textCopyLink:копировать
+complaint-c1:Публикация не соответствует тематике
+complaint-c2:Оскорбления, нецензурная брань
+complaint-c3:Пропаганда насилия, криминал
+complaint-c4:Незаконная торговля
+complaint-c5:Порнография и унижения
+complaint-c6:Другое
+textBanned:Этот аккаунт ограничен за нарушения правил
+textPlayTheGame:ИГРАТЬ
+textInfoCookies:Игры могут использовать файлы cookies для cохранения прогресса в игре и показа персонализированной рекламы. Эти данные не регулируются политикой Free Chat
+textAttention:Внимание
+textExpand:развернуть
+textWhoAreYou:Кто вы?
+textWoman:женщина
+textMan:мужчина
+textDateBirthday:Дата рождения
+textArea:Область
+textContinue:Продолжить ▶
+textCity:Город
+textLang:Язык общения
+textLangRu:русский
+textLangEn:английский
+textGoal:Цель
+textMinOne:(минимум одна)
+textFlirt:флирт
+textLove:любовь
+textFriends:дружба и общение
+textFamily:создание семьи
+textBusinessContacts:деловые контакты
+textIinSearch:Я в поиске

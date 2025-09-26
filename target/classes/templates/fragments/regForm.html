@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+ <div th:fragment="content">
+ <div class="form-body">
+<form id="sendingForm" name="registration" method="POST">
+	<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+    <input type="email" name="email" maxlength="128" placeholder="@mail" required>
+    <div class="input-wrapper">
+    <input type="password" id="pass" maxlength="128" name="password" th:placeholder="${PageTranslator.s.get('textPassword')}" required
+           pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!])(?!.*\s).{8,}"
+           th:title="${PageTranslator.s.get('textPasswordRequirements')}">
+<span class="tooltip-icon">&#9432;</span>
+<div th:if="${PageTranslator.Ulanguage=='en'}" class="click-tooltip-popup" id="password-tooltip">Password requirements:
+- Minimum 8 characters
+- At least one digit (0-9)
+- At least one uppercase letter (A-Z)
+- At least one lowercase letter (a-z)
+- At least one special character from: @#$%^&+=!
+- No spaces allowed
+</div><div th:if="${PageTranslator.Ulanguage=='ru'}" class="click-tooltip-popup" id="password-tooltip">Требования к паролю:
+- Минимум 8 символов
+- 1+ цифра (0-9)
+- 1+ заглавная буква (A-Z)
+- 1+ строчная буква (a-z)
+- 1+ спецсимвол из: @#$%^&+=!
+- Без пробелов
+</div>
+</div>
+    <input type="password" id="pass-confirm" name="confirm" maxlength="128" th:placeholder="${PageTranslator.s.get('textConfirmPassword')}" required>
+    <button class="login-button" th:text="${PageTranslator.s.get('textRegistration')}">Registration</button>
+    <div id="regError" style="color: red; display:none;" th:text="${PageTranslator.s.get('textLoginError')}">Incorrect email or password</div>
+    <div id="passwordError" style="color: red;"></div>
+</form>
+<div class="form-footer">
+	<span class="login-link" th:text="${PageTranslator.s.get('textEnter2')}">Enter</span>
+</div>
+<script>
+$(document).ready(function() {
+$('.tooltip-icon').on('click', function(event) {
+	event.stopPropagation();
+	var $icon = $(this);
+	var $tooltipPopup = $icon.siblings('.click-tooltip-popup');
+	$('.click-tooltip-popup').not($tooltipPopup).fadeOut(200);
+	$tooltipPopup.fadeToggle(200);
+});
+$('.modal').on('click', function(event) {
+if (!$(event.target).hasClass('tooltip-icon') && 
+	 $(event.target).closest('.click-tooltip-popup').length === 0) {
+$('.click-tooltip-popup').fadeOut(200);
+		}
+	});
+});
+function sendForm(obj){
+event.preventDefault();
+$('#passwordError').empty();
+const p = $('#pass').val();
+const c = $('#pass-confirm').val();
+var message;
+if (p!=c){
+	$('#pass-confirm').val('');
+	$('#pass').val('');
+	switch (Ulanguage){
+		case 'ru' : message = "Пароли не совпадают"; break;
+		default : message = "Passwords don't match";
+	}
+	$('#passwordError').append(message).show();
+	return;
+}
+var formData = $(obj).serialize();
+$('#regError').hide();
+$.ajax({
+	url: '/api/register',
+	type: 'POST',
+	data: formData,
+	success: function(data, textStatus, jqXHR) {
+		console.log(jqXHR.responseText);
+		if (textStatus=='success'){
+			const email = $('#email').val();
+			$('.login-box .login-link').remove();
+			$('#sendingForm').remove();
+			var message;
+			switch (Ulanguage){
+				case 'ru' : message = "✔ Ссылка для завершения отправлена<br>"+email; break;
+				default : message = "✔ Link to complete registration sent<br>"+email;
+			}
+			$('.form-body').append(message);
+			$('.form-body').css({'color':'green', 'font-size':'medium'});
+		}
+	},
+	error: function(jqXHR, textStatus, errorThrown) {
+		console.error(jqXHR.responseText);
+		$('#regError').show();
+		$('#pass-confirm').val('');
+		$('#pass').val('');
+	}
+ });
+}
+</script>
+</div>
+</div>
+</body>
+</html>
